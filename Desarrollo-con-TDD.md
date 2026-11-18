@@ -1,35 +1,25 @@
 # Desarrollo con TDD
 
-## Desarrollo guiado por pruebas (TDD)
+TDD, o desarrollo guiado por pruebas, consiste en escribir una prueba automatizada antes de implementar el comportamiento que verifica. El proyecto prevé usar xUnit, la biblioteca de pruebas para .NET, durante Taller de Programación. En TI se definen los casos y los resultados esperados.
 
-TDD (*Test-Driven Development*) consiste en escribir una prueba antes de implementar el comportamiento que verifica. Se aplicará con xUnit cuando se autorice avanzar con Taller de Programación. Durante TI se diseñan los casos y sus resultados esperados; esta guía no adelanta la implementación ni da por completado el plan de pruebas de la actividad 7.
+## Estructura inicial
 
-### Preparar la estructura
+Los contratos de [Arquitectura](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Arquitectura) especifican las clases y las firmas de sus métodos. Al preparar esa estructura, los métodos pendientes lanzan `NotImplementedException`. Cada comportamiento comienza con su propia prueba.
 
-Respetá los contratos de [Arquitectura](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Arquitectura). Creá las clases, atributos, constructores y firmas necesarios antes de implementar la lógica. Los métodos pendientes deben lanzar `NotImplementedException`, sin lógica de producción. Esta estructura no reemplaza la escritura previa de pruebas para cada comportamiento.
+## Ciclo rojo, verde y refactorización
 
-### Ciclo rojo–verde–refactorización
+1. **Rojo.** Se escribe una prueba en `test/` que fija los datos iniciales, ejecuta la operación y comprueba el resultado esperado. La primera ejecución debe fallar porque el comportamiento todavía falta. Un error de configuración se corrige antes de interpretar el resultado.
+2. **Verde.** Se implementa en `src/` lo necesario para que la prueba pase. Se ejecutan también las pruebas previas para detectar cambios de comportamiento involuntarios.
+3. **Refactorización.** Se mejora la estructura interna del código conservando el comportamiento comprobado. Se vuelven a ejecutar las pruebas después de cada cambio.
 
-Trabajá con un comportamiento pequeño por vez:
+En xUnit, `[Fact]` identifica un escenario individual y `[Theory]` permite evaluar el mismo comportamiento con varios conjuntos de datos. Los casos normales, inválidos y de límite para personajes están en el [plan de pruebas](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Plan-de-pruebas#personajes-y-catálogo).
 
-1. **Rojo (RED):** escribí una prueba en `test/` con los datos iniciales, la acción y el resultado esperado. Ejecutala y comprobá que falle por el comportamiento todavía no satisfecho. Corregí antes cualquier problema de configuración que impida comprobarlo.
-2. **Verde (GREEN):** implementá en `src/` únicamente la lógica necesaria para satisfacer la prueba. Ejecutá las pruebas y comprobá que también sigan pasando las anteriores.
-3. **Refactorización (REFACTOR):** mejorá los nombres, la organización y las duplicaciones sin cambiar el comportamiento. Volvé a ejecutar las pruebas después de cada cambio.
-
-Repetí el ciclo para el siguiente caso. Usá `[Fact]` para un escenario individual y `[Theory]` con `[InlineData]` cuando varios conjuntos de datos comprueben la misma regla.
-
-### Ejemplo: validación de personajes
-
-Una distribución válida es `750, 550, 500, 250, 500, 550`: suma 3000, todos sus valores están entre 250 y 750, alguno alcanza 650 y alguno no supera 350.
-
-Agregá pruebas para aceptar esa distribución y rechazar, por separado, un total distinto de 3000, valores fuera del rango y distribuciones que incumplan cada umbral de especialización. Incluí los límites 250, 750, 650 y 350. Para cada caso, repetí el ciclo antes de avanzar al siguiente y verificá el resultado o la excepción especificados en el diseño.
-
-### Mantener y verificar las pruebas
+## Mantener y verificar las pruebas
 
 - Escribí pruebas independientes, con nombres que expliquen el escenario y el resultado esperado, sin depender del orden de ejecución.
 - Ante un error, agregá primero una prueba que lo reproduzca y después corregí la implementación.
 - Conservá las pruebas anteriores. No las elimines, desactives ni cambies solo para conseguir que pasen; si cambió un requisito o la prueba era incorrecta, justificá el ajuste.
-- Usá mocks solo cuando haga falta aislar dependencias externas o colaboradoras. La cobertura por sí sola no demuestra la calidad de las pruebas.
+- Usá dobles de prueba, como los mocks, cuando haga falta aislar una dependencia del código bajo prueba. La cobertura por sí sola no demuestra la calidad de las pruebas.
 - Antes de finalizar una tarea de desarrollo, compilá y ejecutá la suite completa:
 
 ```bash

@@ -12,17 +12,17 @@ HTTP en red local está aprobado para la entrega de la [actividad 6](https://git
 
 ## Organización propuesta
 
-Dos clientes de consola se comunican con una API ASP.NET Core mediante HTTP y JSON. El servidor dirige el juego y es la única autoridad sobre cartas, turnos, resultados y marcadores. Cada cliente recibe exclusivamente la información que puede ver y devuelve las elecciones solicitadas.
+El diseño prevé dos clientes de consola que se comunican con el servidor mediante una API, la interfaz que expone sus operaciones. ASP.NET Core recibe las solicitudes HTTP y devuelve respuestas. JSON es el formato de los datos que se intercambian. El servidor dirige el juego y es la única autoridad sobre cartas, turnos, resultados y marcadores. Cada cliente recibe exclusivamente la información que puede ver y devuelve las elecciones solicitadas.
 
 EF Core administra la persistencia en una base SQLite local al servidor, tanto del catálogo permanente de personajes (nombre, descripción, ASCII y seis atributos) como de los datos de partidas. Los clientes acceden exclusivamente a la API. El esquema y las transacciones se definen en este documento.
 
 En el primer equipo Windows se ejecutan el servidor y el cliente J1 como procesos separados. En el segundo se ejecuta el cliente J2. Se abre primero el servidor y después ambos clientes. Las versiones acordadas están en [Tecnologías REST](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Tecnologias-REST).
 
-La API y el dominio tienen responsabilidades distintas: la API identifica al jugador y valida el contrato recibido; el dominio decide si la elección es válida y resuelve el juego; la persistencia confirma los cambios. Los DTO de red no son entidades EF ni objetos vivos de Partida.
+La API y el dominio tienen responsabilidades distintas: la API identifica al jugador y valida el contrato recibido; el dominio decide si la elección es válida y resuelve el juego; la persistencia confirma los cambios. Los objetos de transferencia de datos (DTO) representan los mensajes de red. Las entidades de EF Core representan los registros que el servidor guarda en SQLite.
 
 ## Conexión en red local
 
-Para las pruebas en la red local se utiliza HTTP, puerto TCP 5000 y dirección del servidor configurable en cada cliente. Ejemplo ilustrativo: `http://192.168.1.20:5000`; la IP no está asignada ni comprobada. Cada cliente lee la dirección base de su archivo local de configuración al iniciar.
+El diseño prevé conexiones HTTP en la red local por el puerto TCP 5000. Cada cliente de juego deberá leer la dirección base del servidor de su configuración local al iniciar. Una URL de ejemplo es `http://192.168.1.20:5000`. En la instalación se usa la IP asignada al equipo servidor.
 
 Localhost identifica la computadora del propio proceso: sirve para probar clientes y servidor en el mismo equipo. El cliente de otra computadora debe usar la dirección de red del servidor. Este debe aceptar conexiones en una interfaz accesible desde esa red, no limitarse a localhost; El servidor escucha por defecto en `0.0.0.0:5000`. La opción `--urls` permite elegir otra dirección de escucha.
 
