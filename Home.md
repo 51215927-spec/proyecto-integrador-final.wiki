@@ -1,5 +1,7 @@
 ## Índice de documentación
 
+- [Recorrido del código archivo por archivo](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Recorrido-del-codigo)
+- [Apéndice de bibliotecas y herramientas](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Bibliotecas-y-herramientas)
 - [Consigna](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Consigna)
 - [Reglas del juego](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Reglas-del-juego)
 - [Arquitectura](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Arquitectura)
