@@ -1,6 +1,6 @@
 # Arquitectura
 
-Diseño de TI basado en las [reglas del juego](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Reglas-del-juego) y el [diagrama UML](https://raw.githubusercontent.com/wiki/51215927-spec/proyecto-integrador-final/diagramas/uml.uxf). El [plan](https://github.com/51215927-spec/proyecto-integrador-final/blob/main/docs/plan.md) reúne los entregables y pendientes.
+Diseño de TI basado en las [reglas del juego](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Reglas-del-juego) y el [diagrama UML](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Home). El [plan](https://github.com/51215927-spec/proyecto-integrador-final/blob/main/docs/plan.md) reúne los entregables y pendientes.
 
 - [Componentes HTTP](#comunicación-http--actividad-6)
 - [Responsabilidades del dominio](#distribución-y-responsabilidades)
@@ -40,7 +40,7 @@ Servidor y cliente J1 se ejecutan en el primer equipo Windows. El cliente J2 se 
 
 La API identifica al participante, valida el intercambio y prepara una presentación por jugador. El dominio mantiene la partida y aplica las reglas. El servidor confirma el estado y los recibos de las operaciones mediante persistencia local. SQLite también conserva el catálogo permanente. Los DTO delimitan los datos visibles en cada cliente. El protocolo especifica la identidad, la concurrencia y la recuperación. Las comprobaciones de conectividad están en el [procedimiento de verificación](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Protocolo-de-partida#verificación-en-dos-equipos).
 
-El [UML de dominio](https://raw.githubusercontent.com/wiki/51215927-spec/proyecto-integrador-final/diagramas/uml.uxf) documenta las clases de la actividad 4. El siguiente diagrama muestra los componentes del servidor en la rama de la API.
+El [UML de dominio](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Home) documenta las clases de la actividad 4. El siguiente diagrama muestra los componentes del servidor en la rama de la API.
 
 ```mermaid
 classDiagram

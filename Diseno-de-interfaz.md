@@ -2,7 +2,7 @@
 
 Trabajo de análisis y diseño para TI. La base es el cliente de consola previsto en la [consigna](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Consigna), las [reglas](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Reglas-del-juego) y la [arquitectura](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Arquitectura#interfazconsola).
 
-El [comparador de propuestas](https://raw.githubusercontent.com/wiki/51215927-spec/proyecto-integrador-final/diagramas/juego-guerra-propuestas.html) reúne cuatro maquetas estáticas para cada uno de los doce estados del cliente que se detallan abajo.
+El comparador de propuestas, incluido en el ZIP del [índice](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Home), reúne cuatro maquetas estáticas para cada uno de los doce estados del cliente que se detallan abajo.
 
 ## Estados del cliente
 
@@ -84,11 +84,11 @@ Las maquetas del HTML muestran una consola con espacio suficiente y cubren el fl
 
 ### Mano y elección · Mesa de cartas
 
-En la [maqueta elegida](https://raw.githubusercontent.com/wiki/51215927-spec/proyecto-integrador-final/diagramas/juego-guerra-propuestas.html#mesa), el encabezado muestra el nombre del jugador local, la ronda, el combate y el marcador acumulado. Las fichas aparecen en paralelo con el nombre y los seis atributos de cada carta. El pie indica la acción disponible durante el turno.
+En la maqueta «Mesa de cartas», el encabezado muestra el nombre del jugador local, la ronda, el combate y el marcador acumulado. Las fichas aparecen en paralelo con el nombre y los seis atributos de cada carta. El pie indica la acción disponible durante el turno.
 
 ### Resultado de combate · Duelo en paralelo
 
-En la [maqueta elegida](https://raw.githubusercontent.com/wiki/51215927-spec/proyecto-integrador-final/diagramas/juego-guerra-propuestas.html#duelo-paralelo), el atributo comparado aparece encima de dos paneles enfrentados. Cada panel muestra el nombre del jugador, la carta jugada y el valor del atributo. El valor tiene más énfasis que el resto del contenido y el panel ganador lleva la etiqueta «Ganador». El pie muestra el marcador de combates y, si la ronda continúa, quién elige el próximo atributo.
+En la maqueta «Duelo paralelo», el atributo comparado aparece encima de dos paneles enfrentados. Cada panel muestra el nombre del jugador, la carta jugada y el valor del atributo. El valor tiene más énfasis que el resto del contenido y el panel ganador lleva la etiqueta «Ganador». El pie muestra el marcador de combates y, si la ronda continúa, quién elige el próximo atributo.
 
 ## Composición con Spectre.Console
 
