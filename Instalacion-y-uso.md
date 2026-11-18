@@ -84,3 +84,18 @@ dotnet run --project src/subir-personajes
 ```
 
 La consola usa `http://localhost:5000` por defecto. Si el servidor está en otra computadora, pasá su URL después de `--`. Indicá cuántas líneas de arte ASCII vas a ingresar. Tras validar y guardar el personaje, el servidor devuelve su ID. Cargá al menos seis personajes activos antes de iniciar una partida.
+
+## Cómo iniciar una partida
+
+Desde la raíz del repositorio, abrí PowerShell y ejecutá el servidor. Si vas a cargar personajes, configurá primero `Catalogo__Credencial` en esa terminal.
+
+```powershell
+dotnet run --project src/servidor/servidor.csproj
+```
+
+- Con el servidor en ejecución, usá otra terminal para [cargar personajes](#cargar-personajes-manualmente) hasta tener al menos seis activos en el catálogo.
+- Escribí `crear` y pulsá Enter en la consola del servidor. Copiá el UUID que aparece junto a `Partida` y entregale a cada jugador la credencial de su plaza (`J1` o `J2`).
+- Incorporá a ambos jugadores mediante `PUT /api/v1/partidas/{id}/participantes/me/sesion`, con la credencial de su plaza y un UUID de sesión distinto para cada jugador. Mantené vigentes las dos sesiones con la solicitud de presencia. [Contrato HTTP de la partida](Protocolo-de-partida#contrato-http)
+- En la consola del servidor, escribí `iniciar <idPartida>` sustituyendo `<idPartida>` por el UUID que mostró `crear`. Si aparece «Partida iniciada.», el servidor repartió tres cartas a cada jugador y J1 puede elegir la primera carta y el atributo.
+
+La conexión del cliente de consola al servidor sigue pendiente. Podés verificar el inicio mediante la API en una computadora o recorrer las pantallas con la demostración local. [Prueba del servidor en una sola computadora](Protocolo-de-partida#prueba-del-servidor-en-una-sola-computadora) · [Demostración local](Diseno-de-interfaz#demostración-local)
