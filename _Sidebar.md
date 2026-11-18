@@ -1,5 +1,7 @@
 **[El libro de Juego Guerra](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Home)**
 
+[Descargar el libro interactivo en HTML](https://raw.githubusercontent.com/wiki/51215927-spec/proyecto-integrador-final/diagramas/libro-juego-guerra.html)
+
 - [1. Primeros pasos](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Primeros-pasos)
 - [2. Reglas y dominio](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Reglas-y-dominio)
 - [3. Consola y Spectre.Console](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Consola-y-Spectre)

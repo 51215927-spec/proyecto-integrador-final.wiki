@@ -16,6 +16,8 @@ Esta guía describe la base publicada en 2831dc3. El apéndice enlaza los archiv
 
 La organización toma del libro de Rust el recorrido progresivo, el índice navegable, los ejercicios y el apéndice. [The Rust Programming Language](https://doc.rust-lang.org/book/)
 
+[Descargar el libro interactivo en HTML](https://raw.githubusercontent.com/wiki/51215927-spec/proyecto-integrador-final/diagramas/libro-juego-guerra.html) y abrilo en el navegador para usar la búsqueda y los ejercicios sin conexión.
+
 ## Capítulos
 
 - [1. Primeros pasos](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Primeros-pasos)
