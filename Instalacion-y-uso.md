@@ -67,7 +67,7 @@ dotnet run --project src/cliente
 
 El programa muestra el panel de preparación de Juego Guerra. Usá `dotnet run --project src/cliente -- --demo` para recorrer las pantallas con una [partida simulada](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Diseno-de-interfaz#demostración-local). Las pruebas automatizadas cubren la base de dominio y los métodos de presentación y selección de la consola.
 
-Las dependencias y los comandos del servidor están en [Tecnologías REST](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Tecnologias-REST#instalación-prevista-en-taller).
+Las dependencias y los comandos del servidor están en [Tecnologías REST](https://github.com/51215927-spec/proyecto-integrador-final/wiki/Tecnologias-REST#preparación-del-servidor).
 
 ## Autores
 
